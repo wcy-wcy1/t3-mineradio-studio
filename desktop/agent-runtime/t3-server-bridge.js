@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs/promises');
+const os = require('node:os');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { createT3RpcClient, redactTokens, validateLoopbackOrigin } = require('./t3-rpc-client');
@@ -382,7 +383,7 @@ function createT3ServerBridge({
   getSharedBaseDir, getIsolatedBaseDir, worktreesRoot, rpcClientFactory = createT3RpcClient,
 }) {
   const baseDir = mode === 't3-shared'
-    ? getSharedBaseDir?.() || process.env.T3CODE_HOME || 'D:\\AI-Data\\T3Code'
+    ? getSharedBaseDir?.() || process.env.T3CODE_HOME || path.join(os.homedir(), '.t3')
     : getIsolatedBaseDir?.();
   let client;
   let capabilities = {};

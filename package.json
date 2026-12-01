@@ -2,16 +2,20 @@
   "name": "t3-mineradio-studio",
   "productName": "T3 MineRadio Studio",
   "version": "2.2.0",
-  "description": "Windows 沉浸式音乐播放器，融合桌面模式、歌词舞台、粒子视觉和 3D 歌单架。",
-  "author": "Mineradio",
+  "description": "T3 MineRadio Studio — 融合 MineRadio 3D 星空音乐舞台与 T3 Code 兼容 AI Agent 工作台的 Electron 桌面应用。",
+  "author": "wcy-wcy1",
   "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wcy-wcy1/t3-mineradio-studio.git"
+  },
   "main": "desktop/main.js",
   "private": true,
   "mineradio": {
     "update": {
       "provider": "github",
-      "owner": "XxHuberrr",
-      "repo": "Mineradio",
+      "owner": "wcy-wcy1",
+      "repo": "t3-mineradio-studio",
       "preview": false,
       "preferMirrors": true,
       "mirrors": [

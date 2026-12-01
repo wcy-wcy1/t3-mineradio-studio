@@ -4,6 +4,8 @@ const { spawn, execFile } = require('node:child_process');
 const { isUtf8 } = require('node:buffer');
 const { createHash, randomBytes } = require('node:crypto');
 const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const net = require('node:net');
 const http = require('node:http');
 const { once } = require('node:events');
@@ -48,8 +50,13 @@ function redactTokens(value) {
 
 async function resolveT3Cli(env = process.env) {
   if (env.T3CODE_CLI_PATH && fs.existsSync(env.T3CODE_CLI_PATH)) return env.T3CODE_CLI_PATH;
-  const fallback = 'D:\\AI-Data\\T3Code\\bin\\t3.cmd';
-  return await findCommand('t3') || (fs.existsSync(fallback) ? fallback : null);
+  const fromPath = await findCommand('t3');
+  if (fromPath) return fromPath;
+  const binName = process.platform === 'win32' ? 't3.cmd' : 't3';
+  const candidates = [];
+  if (env.T3CODE_HOME) candidates.push(path.join(env.T3CODE_HOME, 'bin', binName));
+  candidates.push(path.join(os.homedir(), '.t3', 'bin', binName));
+  return candidates.find(candidate => fs.existsSync(candidate)) || null;
 }
 
 function launchSpec(command, args) {

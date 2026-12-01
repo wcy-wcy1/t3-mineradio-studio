@@ -284,7 +284,8 @@ function mockServer(provider, runtimeMode) {
 }
 
 function tempDirectory(t, cleanup) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'studio agent runtime '));
+  const rawDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'studio agent runtime '));
+  const directory = process.platform === 'win32' ? fs.realpathSync.native(rawDirectory) : fs.realpathSync(rawDirectory);
   t.after(async () => {
     await cleanup?.();
     try {
