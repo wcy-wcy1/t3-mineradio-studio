@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+dist/
+out/
+release/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.zip
+
+# Local runtime data & secrets
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+.t3-mineradio-studio/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
